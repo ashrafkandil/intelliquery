@@ -1,0 +1,6 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# IntelliQuery - AI-powered Natural Language Query Engine
+# Multi-adapter architecture: PostgreSQL-first, provider-agnostic design
+
+GlobalSection(ProjectConfiguration);
+EndGlobalSection

@@ -1,0 +1,65 @@
+# Build outputs
+**/bin/
+**/obj/
+**/publish/
+**/*.dll
+**/*.pdb
+**/*.exe
+**/node_modules/
+**/.pnp
+**/npm-debug.log*
+**/yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+*.jsbp
+
+# Secrets
+.env
+.env.local
+.env.*.local
+secrets.json
+appsettings.Development.json
+
+# Test coverage
+**/*.coverage
+**/*.coveragexml
+**/.coverage
+**/.testreporter.zip
+**/test-results/
+
+# NuGet/temp
+**.nuget/packages/*/tools/
+*.orig
+binlog.log
+
+# Python
+__pycache__/
+.pytest_cache/
+.htmlcov/
+venv/
+.venv/
+env/
+.env
+.mypy_cache/
+.pytype/
+.ruff_cache/
+
+# TypeScript
+dist/
+build/
+.next/
+out/
+.nuxt/
+*.tsbuildinfo
+
+# Docker volumes (do not commit)
+!docker/Dockerfile
+!**/Dockerfile*
+
+# IntelliQuery specific
+tests/*/Results/
+evaluations/*.results.json

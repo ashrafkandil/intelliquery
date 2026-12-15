@@ -1,0 +1,66 @@
+{
+  "datasets": [
+    {
+      "id": "orders",
+      "name": "Orders",
+      "description": "Sales transaction data for order analysis and reporting",
+      "columns": [
+        {"name": "order_id", "type": "int", "description": "Unique order identifier"},
+        {"name": "tenant_id", "type": "int", "description": "Tenant/organization identifier"},
+        {"name": "customer_id", "type": "int", "description": "Customer who placed the order"},
+        {"name": "order_date", "type": "date", "description": "Date when order was placed"},
+        {"name": "unit_price", "type": "decimal", "description": "Price per unit in order currency"},
+        {"name": "quantity", "type": "int", "description": "Number of units ordered"},
+        {"name": "discount", "type": "decimal", "description": "Discount amount applied to order"},
+        {"name": "status", "type": "string", "description": "Order status (pending, completed, cancelled, etc.)"}
+      ],
+      "primaryKey": "order_id",
+      "foreignKeys": [
+        {"column": "tenant_id", "references": "tenants.id"},
+        {"column": "customer_id", "references": "customers.id"}
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "Revenue",
+      "displayName": "Revenue",
+      "description": "Total revenue from completed orders",
+      "formula": "quantity × unit_price − discount",
+      "synonyms": ["money", "sales", "profit", "total value", "income", "earnings"],
+      "category": "financial"
+    },
+    {
+      "name": "AOV",
+      "displayName": "Average Order Value",
+      "description": "Average revenue per order",
+      "formula": "total_revenue / order_count",
+      "synonyms": ["avg_order_value", "order_value", "average order"],
+      "category": "financial"
+    },
+    {
+      "name": "CLV",
+      "displayName": "Customer Lifetime Value",
+      "description": "Total revenue from a customer over their lifetime",
+      "formula": "sum_of_all_order_values_for_customer",
+      "synonyms": ["lifetime_value", "clv", "customer_value", "total_customer_revenue"],
+      "category": "financial"
+    },
+    {
+      "name": "OrderCount",
+      "displayName": "Order Count",
+      "description": "Number of orders in a period",
+      "formula": "count_of_orders",
+      "synonyms": ["order_count", "num_orders", "orders"],
+      "category": "volume"
+    },
+    {
+      "name": "DiscountTotal",
+      "displayName": "Total Discount",
+      "description": "Sum of all discounts applied to orders",
+      "formula": "sum(discount)",
+      "synonyms": ["total_discount", "discount_amount"],
+      "category": "financial"
+    }
+  ]
+}
